@@ -1,0 +1,8 @@
+target/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/jniLibs/
+*.jks
+local.properties
+!android/xctroller-release.jks
