@@ -38,7 +38,7 @@ object Native {
     @JvmStatic external fun sgLocalJoin(): ByteArray
     @JvmStatic external fun sgChannelStart(requestId: Int): ByteArray
     @JvmStatic external fun sgAck(low: Int, seq: Int): ByteArray
-    @JvmStatic /** [stickAsDpad]: the left stick also presses the D-pad (console menus ignore stick movement). */
+    /** [stickAsDpad]: the left stick also presses the D-pad (console menus ignore stick movement). */
     @JvmStatic external fun sgGamepad(timestamp: Long, stickAsDpad: Boolean): ByteArray
     @JvmStatic external fun sgPad16(data: ByteArray): ByteArray
 }
