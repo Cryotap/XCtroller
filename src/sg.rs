@@ -199,13 +199,34 @@ pub fn buttons_to_sg(bits: u16) -> u16 {
     out
 }
 
+/// Left stick pushed past halfway acts as the D-pad, because console menus react to buttons but have
+/// ignored stick movement over this remote-control link.
+pub fn stick_as_dpad(p: &Pad) -> u16 {
+    let m = (p.lx * p.lx + p.ly * p.ly).sqrt();
+    if m < 0.5 {
+        return 0;
+    }
+    let t = 0.3827; // same 8-way wedges as the on-screen D-pad
+    let (nx, ny) = (p.lx / m, p.ly / m);
+    let mut b = 0;
+    if ny < -t { b |= UP; }
+    if ny > t { b |= DOWN; }
+    if nx < -t { b |= LEFT; }
+    if nx > t { b |= RIGHT; }
+    b
+}
+
 /// Gamepad frame (message 0xF0A, 34 bytes). Sticks are up-positive like XInput, so the pad's
-/// screen-oriented y values are flipped.
-pub fn gamepad_payload(timestamp: u64, p: &Pad) -> Vec<u8> {
+/// screen-oriented y values are flipped. With `nav` the left stick also presses the D-pad.
+pub fn gamepad_payload(timestamp: u64, p: &Pad, nav: bool) -> Vec<u8> {
+    let mut q = *p;
+    if nav {
+        q.bits |= stick_as_dpad(p);
+    }
     let mut v = Vec::with_capacity(34);
     be64(&mut v, timestamp);
-    be16(&mut v, buttons_to_sg(p.bits));
-    for f in [p.lt, p.rt, p.lx, -p.ly, p.rx, -p.ry] {
+    be16(&mut v, buttons_to_sg(q.bits));
+    for f in [q.lt, q.rt, q.lx, -q.ly, q.rx, -q.ry] {
         v.extend_from_slice(&f.to_be_bytes());
     }
     v
@@ -309,17 +330,30 @@ mod tests {
         assert_eq!(channel_start_payload(1).len(), 28);
         assert_eq!(local_join_payload().len(), 0x1E + 2 + 9 + 1);
         assert_eq!(ack_payload(3, &[3]).len(), 4 + 4 + 4 + 4);
-        assert_eq!(gamepad_payload(1, &Pad::default()).len(), 34);
+        assert_eq!(gamepad_payload(1, &Pad::default(), false).len(), 34);
     }
 
     #[test]
     fn gamepad_buttons_and_axes() {
         let p = Pad { bits: A | UP | LB | MENU, lx: 0.5, ly: 1.0, lt: 1.0, ..Pad::default() };
-        let g = gamepad_payload(0x0102, &p);
+        let g = gamepad_payload(0x0102, &p, false);
         assert_eq!(u16::from_be_bytes([g[8], g[9]]), 0x0010 | 0x0100 | 0x1000 | 0x0004);
         assert_eq!(f32::from_be_bytes([g[10], g[11], g[12], g[13]]), 1.0);
         assert_eq!(f32::from_be_bytes([g[18], g[19], g[20], g[21]]), 0.5);
         assert_eq!(f32::from_be_bytes([g[22], g[23], g[24], g[25]]), -1.0);
+    }
+
+    #[test]
+    fn left_stick_can_press_the_dpad() {
+        let up = Pad { ly: -0.9, ..Pad::default() };
+        let g = gamepad_payload(1, &up, true);
+        assert_eq!(u16::from_be_bytes([g[8], g[9]]), 0x0100);
+        let off = gamepad_payload(1, &up, false);
+        assert_eq!(u16::from_be_bytes([off[8], off[9]]), 0);
+        let diag = Pad { lx: 0.8, ly: 0.8, ..Pad::default() };
+        assert_eq!(stick_as_dpad(&diag), DOWN | RIGHT);
+        let small = Pad { lx: 0.3, ..Pad::default() };
+        assert_eq!(stick_as_dpad(&small), 0);
     }
 
     #[test]

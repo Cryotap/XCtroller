@@ -80,7 +80,7 @@ pub fn controls(model: Model) -> Vec<Control> {
         Control { id: "rb", kind: Btn(RB), shape: Rect(660.0, 70.0, 270.0, 56.0) },
         Control { id: "ls", kind: Stick(L), shape: Circle(235.0, 235.0, 100.0, 58.0) },
         Control { id: "rs", kind: Stick(R), shape: Circle(615.0, 385.0, 100.0, 58.0) },
-        Control { id: "dpad", kind: Dpad, shape: Circle(385.0, 385.0, 80.0, 56.0) },
+        Control { id: "dpad", kind: Dpad, shape: Circle(385.0, 392.0, 102.0, 76.0) },
         Control { id: "y", kind: Btn(Y), shape: Circle(765.0, 172.0, 46.0, 34.0) },
         Control { id: "a", kind: Btn(A), shape: Circle(765.0, 298.0, 46.0, 34.0) },
         Control { id: "x", kind: Btn(X), shape: Circle(702.0, 235.0, 46.0, 34.0) },

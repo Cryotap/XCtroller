@@ -197,9 +197,9 @@ pub extern "system" fn Java_com_xctroller_app_Native_sgAck(mut env: JNIEnv, _c: 
 
 /// Gamepad frame for the current pad state.
 #[no_mangle]
-pub extern "system" fn Java_com_xctroller_app_Native_sgGamepad(mut env: JNIEnv, _c: JClass, timestamp: jlong) -> jbyteArray {
+pub extern "system" fn Java_com_xctroller_app_Native_sgGamepad(mut env: JNIEnv, _c: JClass, timestamp: jlong, nav: jboolean) -> jbyteArray {
     let p = with(|e| e.pad());
-    bytes(&mut env, &sg::gamepad_payload(timestamp as u64, &p))
+    bytes(&mut env, &sg::gamepad_payload(timestamp as u64, &p, nav != 0))
 }
 
 /// Pads data the way the console expects before AES encryption.

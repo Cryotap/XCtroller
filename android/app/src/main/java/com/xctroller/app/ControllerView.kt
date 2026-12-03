@@ -262,8 +262,8 @@ class ControllerView(ctx: Context, private val live: Boolean) : View(ctx) {
         c.drawCircle(k.a, k.b, k.d + 16f, p)
         line(0x26FFFFFF, 3f)
         c.drawCircle(k.a, k.b, k.d + 16f, p)
-        val kx = k.a + x * 26f
-        val ky = k.b + y * 26f
+        val kx = k.a + x * 32f
+        val ky = k.b + y * 32f
         val r = if (clicked) k.d * 0.92f else k.d
         fill(0xFF1F1F23.toInt())
         c.drawCircle(kx, ky, r, p)

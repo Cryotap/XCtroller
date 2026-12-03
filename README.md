@@ -26,7 +26,7 @@ no third-party libraries in the APK (same build as Latch / RustBrowser).
 ### Console mode (experimental): navigate an Xbox with no PC
 The phone talks straight to the console over Wi-Fi using the console's built-in remote control
 (the SmartGlass protocol on UDP 5050, encrypted, anonymous, no Microsoft sign-in). It is meant for menu navigation:
-D-pad, A/B/X/Y, bumpers, View, Menu, Xbox button, sticks and triggers are all sent.
+D-pad, A/B/X/Y, bumpers, View, Menu, Xbox button and triggers are sent; the left stick also presses the D-pad (menus ignore stick movement).
 1. On the Xbox: Settings > Devices & connections > Remote features > Xbox app preferences, enable remote
    features and choose **Allow connections from any device**.
 2. In XCtroller choose **Console**. It scans the Wi-Fi for Xbox consoles (tap **Scan for Xbox consoles** to repeat); tap yours in the list.
@@ -62,7 +62,7 @@ Bump `versionName` / `appVersionCode` in `android/app/build.gradle.kts` on every
 - `src/` Rust core: `pad` (state), `layout` (where every control is; shared by hit-testing and drawing),
   `engine` (multi-touch to pad state), `report` (Bluetooth HID descriptor and report), `packet` (Wi-Fi packet),
   `sg` (console remote-control packets),
-  `jni_api` (JNI). `cargo test --lib` runs 36 tests.
+  `jni_api` (JNI). `cargo test --lib` runs 37 tests.
 - `android/` Kotlin shell: `MainActivity` (console, connection), `PadActivity` (full-screen pad),
   `ControllerView` (drawing + touch), `Link` (Bluetooth HID device and UDP), `Console` (console remote control), `Prefs`, `Ui`, `Native`.
 - `bridge/` Windows receiver (Python + vgamepad).

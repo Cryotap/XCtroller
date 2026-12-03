@@ -7,7 +7,7 @@ use crate::pad::*;
 
 const STICK_TRAVEL: f32 = 60.0;
 const STICK_DEADZONE: f32 = 0.06;
-const DPAD_DEADZONE: f32 = 14.0;
+const DPAD_DEADZONE: f32 = 18.0;
 /// A quick tap on a stick that barely moves counts as pressing it in (L3 / R3).
 const TAP_MS: u64 = 300;
 const TAP_TRAVEL: f32 = 10.0;

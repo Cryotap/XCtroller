@@ -492,7 +492,7 @@ class ConsoleLink(private val changed: () -> Unit) {
         val g = gen
         exec.execute {
             if (g == gen && state == Cs.READY) {
-                message(M_GAMEPAD, false, channel, Native.sgGamepad(SystemClock.elapsedRealtime() * 1000L))
+                message(M_GAMEPAD, false, channel, Native.sgGamepad(SystemClock.elapsedRealtime() * 1000L, true))
             }
         }
     }
